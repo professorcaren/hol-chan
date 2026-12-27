@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hol Chan Marine Reserve • Belize ’26</title><style>
+:root{--ink:#061719;--lime:#dbff39;--orange:#ff6139;--white:#fffdf3;--pad:5vw;color-scheme:dark;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--white);font:16px/1.4 Arial,Helvetica,sans-serif}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button{border:0;padding:0;background:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+header{height:100svh;min-height:550px;max-height:1200px;position:relative;overflow:hidden;background:#035859;isolation:isolate}
+#reel,header:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#reel{width:133%;object-position:50% 47%}
+header:after{content:"";z-index:-1;background:linear-gradient(90deg,#021519aa,transparent 63%),linear-gradient(#001c2680,transparent 27%,transparent 64%,#02161ccc)}
+.top,.bar,.row,footer,.toolbar,.actions,.stamp{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.top,.bar{position:absolute;left:var(--pad);right:var(--pad)}
+.top{top:4.8%}.bar{bottom:6.5%}
+.stamp{font:bold italic 26px/1 Impact,'Arial Black',sans-serif;letter-spacing:.025em;font-weight:400;gap:10px}
+.stamp svg{width:50px;color:var(--orange)}
+.date,.tag,.count,.source,.guide,footer,.clock,.kicker{font:700 12px/1.4 'Courier New',monospace;text-transform:uppercase;letter-spacing:1.4px}
+.date{border:1px solid #ffffff99;padding:9px 16px;border-radius:30px}
+h1{position:absolute;top:48%;left:6.8%;width:min(42vw,66svh);margin:0;transform:translateY(-50%) rotate(-5deg) skewX(-10deg);filter:drop-shadow(0 6px 0 #03232844);animation:enter .65s cubic-bezier(.17,.78,.19,1)}
+h1 svg{display:block;width:100%;overflow:visible}
+@keyframes enter{from{opacity:0;translate:-6vw 20px}}
+.pill,.circle,.mode,nav button{display:inline-flex;align-items:center;justify-content:center;border-radius:50px;font-size:14px;font-weight:700;gap:10px;transition:background .2s,color .2s,transform .2s}
+.pill{background:var(--lime);color:var(--ink);padding:18px 25px;gap:26px;font-size:16px}
+.circle,.mode{width:46px;height:46px;border:1px solid #ffffff8a;background:#031c2355;flex-shrink:0}
+.circle svg,.pill svg{width:20px;height:20px}
+.circle:hover,.mode:hover,.pill:hover{background:var(--white);color:var(--ink);transform:translateY(-2px)}
+.actions{gap:12px}.clock{letter-spacing:0}
+.track{display:flex;gap:4px;width:clamp(130px,19vw,330px)}
+.track button{height:40px;flex:auto;position:relative}
+.track button:after{content:'';display:block;height:4px;background:linear-gradient(90deg,var(--lime) var(--fill,0%),#ffffff70 0)}
+.track button:hover:after{height:7px}
+#reel:fullscreen{width:100%;object-fit:contain;background:black}
+main{padding:clamp(48px,7vw,125px) var(--pad) 3vw}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--lime)}
+.kicker:before{content:'';display:inline-block;background:var(--orange);width:33px;height:10px;transform:skewX(-25deg)}
+h2,h3,p{margin:0}
+h2{font:900 italic clamp(48px,7vw,140px)/1 Impact,'Arial Black',sans-serif;text-transform:uppercase;letter-spacing:.005em;word-spacing:.08em;font-weight:400;margin:16px 0 26px}
+.row{margin-bottom:26px;flex-wrap:wrap}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button,.mode{border:1px solid #ffffff55;padding:11px 20px}
+nav button[aria-pressed=true],nav button:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.count{color:#b6d1cf}
+section{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+article{grid-column:span 2;min-width:0}
+article:nth-child(5n+1),article:nth-child(5n+2){grid-column:span 3}
+section[data-n="3"] article{grid-column:span 2}
+article button{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.5;width:100%;text-align:left;border-radius:6px}
+article img,article button:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .55s}
+article button:after{content:'';z-index:-1;background:linear-gradient(transparent 48%,#031417e6)}
+article button:hover img{transform:scale(1.07)}
+article button:hover .go{background:var(--lime);color:var(--ink)}
+.info{position:absolute;bottom:6%;left:5%;right:5%;display:flex;align-items:end;justify-content:space-between;gap:8px}
+.name{display:block;font-size:clamp(20px,2.1vw,44px);font-weight:800;line-height:1;letter-spacing:-.045em}
+.info i{display:block;font:italic 15px Georgia;margin-top:7px}
+.go{width:34px;height:34px;border-radius:50%;border:1px solid #ffffffaa;display:grid;place-items:center;flex-shrink:0;font-size:20px}
+.tag{position:absolute;top:7%;left:5%;color:var(--ink);background:var(--lime);padding:5px 10px;border-radius:3px;letter-spacing:.5px}
+footer{margin:2vw var(--pad) 0;padding:30px 0 50px;border-top:1px solid #ffffff44;flex-wrap:wrap}
+footer p{font:15px/1.5 Arial;text-transform:none;letter-spacing:0;color:#abc9c5;max-width:650px}
+footer a,.guide{color:var(--lime)}
+body:has(dialog[open]){overflow:hidden}
+dialog{width:min(1020px,96vw);padding:18px;border:1px solid #ffffff36;background:var(--ink);color:var(--white);border-radius:12px}
+dialog::backdrop{background:#010c10ed}
+.toolbar{margin-bottom:12px;gap:8px}
+.source{margin-right:auto;letter-spacing:0}
+dialog img,dialog video{width:100%;height:min(59svh,62vw);object-fit:contain;background:#001012}
+.mode{width:auto;height:38px;padding:6px 15px;float:right;margin-top:15px}
+h3{font-size:clamp(25px,3vw,44px);letter-spacing:-.04em;line-height:1.05;margin:14px 0 5px}
+dialog i{color:var(--lime);font-family:Georgia}
+dialog p{margin:10px 0;color:#e1edeb}
+[hidden]{display:none!important}
+@media(max-width:960px){
+section{grid-template-columns:repeat(2,1fr)}section article:nth-child(n){grid-column:span 1}
+section[data-n] article:nth-child(n){grid-column:span 1}
+section article:last-child:nth-child(odd){grid-column:1/-1}
+.go,.count{display:none}.info i{font-size:13px}
+}
+@media(max-aspect-ratio:1/1){
+#reel{width:100%;height:78%;object-position:50% 50%;mask-image:linear-gradient(black 78%,transparent)}
+header{background:#01292e}
+h1{top:auto;bottom:18%;width:min(66vw,43svh);transform:rotate(-5deg) skewX(-10deg)}
+header:after{background:linear-gradient(#021b2388,transparent 27%,transparent 45%,#02191f88 76%,#02191f)}
+.bar{bottom:4%}.clock{display:none}
+}
+@media(max-width:650px){
+.stamp{font-size:20px}.stamp svg{width:37px}.date{font-size:10px;padding:7px 10px}
+.pill{font-size:14px;padding:14px 16px;gap:10px}.actions{gap:8px}
+.track{position:absolute;left:0;width:100%;bottom:-34px;height:28px}.track button{height:28px}.circle{width:40px;height:40px}
+.bar{bottom:6%}section{display:block}article{margin-bottom:15px}
+.name{font-size:26px}.go{display:grid}
+nav button{padding:9px 13px;font-size:13px}
+dialog{padding:10px}.toolbar{gap:5px}.mode{float:none;display:flex}.source{font-size:11px}
+footer{margin-top:28px}h2{font-size:12vw}
+}
+@media(max-height:540px) and (orientation:landscape){header{min-height:360px}h1{width:50svh}.bar{bottom:4%}.pill{padding:12px 17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+section[data-n="6"] article{grid-column:span 3}@media(max-width:960px){section[data-n="6"] article:nth-child(n){grid-column:span 1}}</style><meta name="description" content="Our snorkeling trip to Hol Chan Marine Reserve in Belize. Watch three great barracudas swim over the reef and meet the fish we saw on December 24, 2026."><meta property="og:image" content="https://professorcaren.org/hol-chan/media/00.jpg"></head>
+<body>
+<header id="top">
+<video id="reel" muted playsinline loop poster="media/00.jpg" src="media/01.mp4" aria-label="Our snorkeling highlights from Hol Chan"></video>
+<div class="top"><div class="stamp"><svg viewBox="0 0 58 44" fill="currentColor" aria-hidden="true"><path d="M9 23a20 20 0 0 1 40 0Q40 20 30 23T9 23"/><path fill="none" stroke="currentColor" stroke-width="4" d="M1 29Q8 25 16 29T31 29T46 29T58 29M5 37Q12 33 20 37T35 37T52 37"/></svg>BELIZE ’26</div><span class="date">24 DEC 2026</span></div>
+<h1 aria-label="Hol Chan"><svg viewBox="0 0 425 320" fill="currentColor" aria-hidden="true">
+<g fill-rule="evenodd">
+<path d="M0 0H41V55H61V0H102V150H61V92H41V150H0Z"/>
+<path d="M141 0H188L215 24V126L188 150H141L114 126V24ZM155 33V117H174V33Z"/>
+<path d="M227 0H269V115H318V150H227Z"/>
+<path fill="var(--orange)" d="M290 68L316 -4L340 4L305 72ZM317 78L372 31L384 52L325 88ZM332 96L389 88L388 107L332 106Z"/>
+<g fill="var(--lime)" transform="translate(0 162)">
+<path d="M24 0H78L101 23V61H60V34H41V116H60V88H101V127L78 150H24L0 127V23Z"/>
+<path d="M112 0H152V55H172V0H212V150H172V92H152V150H112Z"/>
+<path d="M240 0H299L321 150H280L278 124H257L254 150H216ZM267 33L260 93H275Z"/>
+<path d="M326 0H365L390 68V0H425V150H387L361 80V150H326Z"/>
+</g></g></svg></h1>
+<div class="bar"><a href="#reef" class="pill">Explore the reef <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2V21M4 13L12 21L20 13"/></svg></a>
+<div class="actions"><button class="circle" id="play" aria-label="Play highlights">▶</button><div class="track"></div><span class="clock">00 / 21</span><button class="circle" id="full" aria-label="Watch full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div></div>
+</header>
+<main id="reef"><div class="kicker">Hol Chan Marine Reserve &nbsp; / &nbsp; Belize</div><h2>What we saw</h2>
+<div class="row"><nav aria-label="Filter sightings"></nav><span class="count" aria-live="polite"></span></div>
+<section aria-label="Sightings"></section></main>
+<footer><p>We snorkeled at Hol Chan, Belize. Our last few shots may be from Shark Ray Alley. We went out on December 24, 2026. Our GoPro clock read January 4, 2016. Open a sighting for its original filename and time in the recording.</p><a href="#top">Back to the surface ↑</a></footer>
+<dialog aria-labelledby="title"><div class="toolbar"><span class="source"></span><button class="circle" aria-label="Previous">←</button><button class="circle" aria-label="Next">→</button><button class="circle" aria-label="Close">✕</button></div><video controls muted loop playsinline hidden></video><img alt=""><button class="mode" id="mode" hidden>View still</button><h3 id="title"></h3><i></i><p></p><a class="guide" target="_blank" rel="noopener">Field guide ↗</a></dialog>
+<script>
+const data=[["Great barracuda", "Sphyraena barracuda", "GX010006.MP4  \u00b7  00:11.10", "Three barracudas cross paths above the seagrass. Look for the black spots along the side of the one swimming left. The clip plays at half speed.", "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/2504", "Fish", "media/02.jpg", "media/03.mp4", "GX010006.MP4 \u00b7 00:10.25 \u00b7 \u00bd speed"], ["Horse-eye jack", "Caranx latus", "GX010024.MP4  \u00b7  00:00.00", "Follow the dark ridge along the silver flank to the deeply forked yellow tail.", "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/3641", "Fish", "media/04.jpg", "media/05.mp4", "GX010007.MP4 \u00b7 00:00.76"], ["Nassau grouper", "Epinephelus striatus", "GOPR0023.JPG", "The bands almost disappear into the shadows. Look for the black saddle just ahead of the tail.", "https://www.fisheries.noaa.gov/species/nassau-grouper", "Fish", "media/06.jpg"], ["Sergeant major", "Abudefduf saxatilis", "GX010005.MP4  \u00b7  00:00.00", "Five black bars cross a bright yellow back. The last bar sits just in front of the tail.", "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/3867", "Fish", "media/07.jpg"], ["Juvenile threespot damselfish", "Stegastes planifrons", "GX010058.MP4  \u00b7  00:03.22", "This tiny yellow fish slipped past the urchin. Look for a large black spot near the dorsal fin and a smaller one just ahead of the tail.", "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/3883", "Fish", "media/08.jpg"], ["Green sea turtle", "Chelonia mydas", "GOPR0032.JPG", "A side view over the seagrass. Sunlight picks out the edges of the plates on the shell.", "https://www.fisheries.noaa.gov/species/green-turtle", "Turtle & remora", "media/09.jpg", "media/10.mp4", "GX010035.MP4 \u00b7 00:00.08"], ["Remora on a green turtle", "Echeneidae \u00b7 remora family", "GX010036.MP4  \u00b7  00:04.00", "Look along the upper right of the shell. The slender fish faces left, with its tail trailing over the rim.", "", "Turtle & remora", "media/11.jpg", "media/12.mp4", "GX010036.MP4 \u00b7 00:02.85"], ["Nurse shark", "Ginglymostoma cirratum", "GOPR0040.JPG", "We saw a nurse shark gliding over the sand. Only its long tail made it into this photo.", "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/", "Fish", "media/13.jpg"], ["Yellowtail snapper", "Ocyurus chrysurus", "GX010059.MP4  \u00b7  00:02.30", "A yellow stripe widens toward the forked tail as this snapper cuts across the school.", "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/3695", "Fish", "media/14.jpg"], ["Gray snapper", "Likely \u00b7 Lutjanus griseus", "GX010057.MP4  \u00b7  00:05.80", "A school turns under a ledge. The pointed snouts and rows of dark scales suggest gray snapper, also called mangrove snapper.", "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/3688", "Fish", "media/15.jpg"], ["Stoplight parrotfish", "Sparisoma viride", "GX010060.MP4  \u00b7  00:03.25", "Initial phase. Pale scales stand out against a dark back above a brick-red belly.", "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/stoplight-parrotfish/", "Fish", "media/16.jpg"], ["Stoplight parrotfish", "Sparisoma viride", "GX010019.MP4  \u00b7  00:04.00", "Terminal phase. In this turquoise fish, look for the tiny yellow spot just above the side fin.", "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/stoplight-parrotfish/", "Fish", "media/17.jpg", "media/18.mp4", "GX010019.MP4 \u00b7 00:02.32"], ["Striped parrotfish", "Likely \u00b7 Scarus iseri", "GX010009.MP4  \u00b7  00:04.50", "Two pale bands run back from a yellowish snout. The nearly clear tail helps distinguish it from a princess parrotfish.", "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/3916", "Fish", "media/19.jpg"], ["Parrotfish in the grass", "Likely stoplight \u00b7 Sparisoma viride", "GX010061.MP4  \u00b7  00:01.60", "The pale centers of the scales and the broad reddish crescent across the tail resemble the initial phase of a stoplight parrotfish.", "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/3926", "Fish", "media/20.jpg"], ["Parrotfish over the reef", "Parrotfish \u00b7 species uncertain", "GX010056.MP4  \u00b7  00:05.30", "Turquoise lines cross the face. The angle hides the markings behind the gill cover that would help identify the species.", "", "Fish", "media/21.jpg"], ["Yellowhead wrasse", "Halichoeres garnoti", "GX010054.MP4  \u00b7  00:00.60", "A dark band separates the lemon-yellow head from the green flank. The fish darted along the bottom edge of the original shot.", "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/3897", "Fish", "media/22.jpg"], ["Bluestriped grunt", "Haemulon sciurus", "GX010065.MP4  \u00b7  00:03.16", "Thin blue lines bend around the eye and run the length of the golden body. The tail has a broad dark center.", "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/3728", "Fish", "media/23.jpg", "media/24.mp4", "GX010065.MP4 \u00b7 00:01.95"], ["School of grunts", "Haemulidae \u00b7 grunt family", "GX010038.MP4  \u00b7  00:00.00", "Look for the yellow stripes and dark-centered tails among the sea rods. Several grunts overlap here, making individual species hard to distinguish.", "", "Fish", "media/25.jpg"], ["Schoolmaster snapper", "Lutjanus apodus", "GOPR0026.JPG", "Faint pale bars run down the sides. The fins and tail are much brighter yellow than the body.", "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/3684", "Fish", "media/26.jpg"], ["Porgy", "Possible jolthead \u00b7 Calamus bajonado", "GX010005.MP4  \u00b7  00:07.30", "The sloping forehead and long snout suggest a jolthead porgy. The cheek markings are hard to see from above.", "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/3743", "Fish", "media/27.jpg"], ["Hogfish", "Lachnolaimus maximus", "GX010065.MP4  \u00b7  00:04.00", "A long snout points down into the grass. Notice the black spot near the back of the dorsal fin.", "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/hogfish/", "Fish", "media/28.jpg"], ["Hogfish in mottled colors", "Lachnolaimus maximus", "GX010062.MP4  \u00b7  00:04.00", "The same black spot shows through a striking pattern of rust and cream. Three long spines rise above the head.", "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/hogfish/", "Fish", "media/29.jpg"], ["Slippery dick wrasse", "Possible \u00b7 Halichoeres bivittatus", "GX010065.MP4  \u00b7  00:03.00", "On the pale fish at right, a dark stripe runs through the eye and breaks into small spots near the tail.", "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/3894", "Fish", "media/30.jpg"], ["Atlantic blue tang", "Likely \u00b7 Acanthurus coeruleus", "GX010055.MP4 \u00b7 00:02.80", "The fish is turning away. A pale mark at the tail base and vivid blue fin edges stand out against the dark body.", "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/4243", "Fish", "media/31.jpg"], ["Surgeonfish", "Possible ocean surgeonfish \u00b7 Acanthurus tractus", "GX010008.MP4 \u00b7 00:00.70", "The dark oval body narrows into a crescent tail. The pale mark at the tail base is faint in this light.", "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/4241", "Fish", "media/32.jpg"], ["Damselfish", "Likely \u00b7 family Pomacentridae", "GOPR0041.JPG", "A small fish with an electric blue edge to its fins hovers by the rock. The markings are too faint for a species ID.", "", "Fish", "media/33.jpg"], ["Damselfish in the shadows", "Possible dusky \u00b7 Stegastes adustus", "GX010061.MP4  \u00b7  00:01.30", "Just above the coral, a small dark fish turns sideways. The silhouette is clear, but there is little detail in the fins.", "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/3877", "Fish", "media/34.jpg"], ["Sea fans", "Gorgonian corals", "GX010055.MP4  \u00b7  00:04.00", "Broad, branching fans rise above the reef. A much paler fan catches the light at the lower right.", "", "Corals & urchin", "media/35.jpg"], ["Boulder corals", "Stony corals", "GX010058.MP4  \u00b7  00:00.00", "Tiny repeating cups cover the rounded colonies. Look closely at the texture along the top of each mound.", "", "Corals & urchin", "media/36.jpg"], ["Black sea urchin", "Echinoidea \u00b7 sea urchins", "GX010058.MP4  \u00b7  00:02.50", "Look along the left edge of the crevice, where individual black spines stand out against the pale rock.", "", "Corals & urchin", "media/37.jpg"]];
+const $=s=>document.querySelector(s),reel=$('#reel'),play=$('#play'),d=$('dialog'),v=$('dialog video'),mode=$('#mode'),still=$('dialog img'),nav=$('nav'),grid=$('section');
+const cuts=[0,3.5,7.5,10.5,13,16.5,19,21.43];
+let userPause=matchMedia('(prefers-reduced-motion:reduce)').matches,inView=true;
+function sync(){
+ if(!userPause&&inView&&!d.open&&!document.hidden)reel.play().catch(()=>{});
+ else reel.pause()
+}
+function icon(){
+ play.textContent=reel.paused?'▶':'❚❚';
+ play.setAttribute('aria-label',reel.paused?'Play highlights':'Pause highlights')
+}
+reel.onplay=reel.onpause=icon;
+play.onclick=()=>{userPause=!reel.paused;sync()};
+document.addEventListener('visibilitychange',sync);
+new IntersectionObserver(([e])=>{inView=e.isIntersecting;sync()}).observe($('header'));
+const chapters=['Diving in','Green sea turtle','Horse-eye jack','Snorkeling','Grunt and hogfish','Stoplight parrotfish','Reef'].map((label,i)=>{
+ const b=document.createElement('button');b.title=label;b.setAttribute('aria-label','Jump to '+label);b.onclick=()=>{reel.currentTime=cuts[i];userPause=false;sync()};$('.track').append(b);return b
+});
+reel.ontimeupdate=()=>{
+ const t=reel.currentTime;
+ $('.clock').textContent=String(Math.floor(t)).padStart(2,'0')+' / 21s';
+ chapters.forEach((b,i)=>b.style.setProperty('--fill',Math.min(100,Math.max(0,100*(t-cuts[i])/(cuts[i+1]-cuts[i])))+'%'))
+};
+$('#full').onclick=async()=>{
+ reel.controls=true;
+ try{if(reel.requestFullscreen)await reel.requestFullscreen();else reel.webkitEnterFullscreen()}
+ catch{reel.controls=false;return}
+ userPause=false;sync()
+};
+function exitFull(){reel.controls=false;userPause=reel.paused}
+document.onfullscreenchange=()=>{if(!document.fullscreenElement)exitFull()};
+reel.addEventListener('webkitendfullscreen',exitFull);
+let visible,current;
+function media(on){
+ const [name,,src,,,,poster,video,clip]=visible[current];
+ v.pause();v.hidden=!on;still.hidden=on;
+ mode.textContent=on?'View still':'Play video';
+ $('.source').textContent=on?clip:src;
+ if(on){v.setAttribute('aria-label',name);v.poster=poster;v.src=video;v.play().catch(()=>{})}
+ else {v.removeAttribute('src');v.load()}
+}
+function show(j){
+ current=(j+visible.length)%visible.length;
+ const [name,latin,src,note,url,cat,img,video]=visible[current];
+ still.src=img;still.alt=name;$('#title').textContent=name;$('dialog i').textContent=latin;$('dialog p').textContent=note;
+ $('.guide').hidden=!url;$('.guide').href=url;mode.hidden=!video;
+ if(!d.open)d.showModal();sync();media(!!video);d.scrollTop=0
+}
+mode.onclick=()=>media(v.hidden);
+d.onclose=()=>{media(false);sync()};
+const [prev,next,closeBtn]=d.querySelectorAll('.toolbar button');
+prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);closeBtn.onclick=()=>d.close();
+d.onkeydown=e=>{if(e.target===v)return;if(e.key==='ArrowLeft')prev.click();if(e.key==='ArrowRight')next.click()};
+d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}};
+for(const category of ['All','Videos','Fish','Turtle & remora','Corals & urchin']){
+ const b=document.createElement('button');b.textContent=category;nav.append(b);
+ b.onclick=()=>{
+ for(const el of nav.children)el.setAttribute('aria-pressed',el===b);
+ visible=data.filter(row=>category==='Videos'?!!row[7]:category==='All'||row[5]===category);
+ $('.count').textContent=visible.length+' sightings';grid.replaceChildren();grid.dataset.n=visible.length;
+ visible.forEach(([name,latin,src,note,url,cat,img,video],j)=>{
+ const a=document.createElement('article');
+ a.innerHTML='<button><img alt=""><span class="info"><span><span class="name"></span><i></i></span><span class="go" aria-hidden="true">↗</span></span></button>';
+ const button=a.firstChild;
+ if(video){button.className='play';button.insertAdjacentHTML('beforeend','<span class="tag">▶ Video</span>')}
+ a.querySelector('img').loading=j<2?'eager':'lazy';a.querySelector('img').src=img;button.onclick=()=>show(j);
+ a.querySelector('.name').textContent=name;a.querySelector('i').textContent=latin;grid.append(a)
+ })}}
+nav.firstElementChild.click();sync()
+</script></body></html>
